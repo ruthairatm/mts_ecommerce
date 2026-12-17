@@ -1,0 +1,724 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>MTS Prod Smoke Test 20261217-145622</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:-apple-system,"Sukhumvit Set","Noto Sans Thai",sans-serif;margin:24px;color:#111;background:#fafafa}
+h1{margin:0 0 4px}.meta{color:#555;margin-bottom:16px}
+.cards{display:flex;gap:12px;margin:12px 0 20px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 18px;min-width:110px}
+.card b{font-size:28px;display:block}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid #e5e7eb;padding:6px 8px;vertical-align:top;text-align:left;font-size:13px}
+th{background:#f3f4f6;position:sticky;top:0}pre{white-space:pre-wrap;margin:0;font-size:12px;color:#991b1b}
+.b{color:#fff;border-radius:6px;padding:2px 8px;font-weight:600;font-size:12px}.n{color:#92400e;font-size:12px;margin-top:4px}
+.filters{margin:8px 0}.filters label{margin-right:12px}
+</style></head><body>
+<h1>MTS Gold — Smoke Test on Production</h1>
+<div class="meta">รันเมื่อ 17/12/2569 14:56:22 – 14:57:19 · Payload https://cms.mtsjewelry.com · Medusa https://admin.mtsjewelry.com · Storefront https://preprod.mtsjewelry.com</div>
+<div class="cards">
+<div class="card">ทั้งหมด<b>175</b></div>
+<div class="card" style="color:#16a34a">PASS<b>175</b></div>
+<div class="card" style="color:#dc2626">FAIL<b>0</b></div>
+<div class="card" style="color:#6b7280">SKIP<b>0</b></div>
+</div>
+<table style="width:auto;margin-bottom:20px"><tr><th>ระบบ</th><th>ทั้งหมด</th><th>PASS</th><th>FAIL</th><th>SKIP</th></tr><tr><td>E2E Flash sale (พัก/สร้าง/ลบ/คืนค่า)</td><td>8</td><td style="color:#16a34a">8</td><td style="color:#dc2626">0</td><td>0</td></tr><tr><td>Integration CMS/Medusa → Storefront</td><td>26</td><td style="color:#16a34a">26</td><td style="color:#dc2626">0</td><td>0</td></tr><tr><td>Medusa (API)</td><td>35</td><td style="color:#16a34a">35</td><td style="color:#dc2626">0</td><td>0</td></tr><tr><td>Medusa (Admin UI)</td><td>16</td><td style="color:#16a34a">16</td><td style="color:#dc2626">0</td><td>0</td></tr><tr><td>Payload CMS (API)</td><td>29</td><td style="color:#16a34a">29</td><td style="color:#dc2626">0</td><td>0</td></tr><tr><td>Payload CMS (Admin UI)</td><td>19</td><td style="color:#16a34a">19</td><td style="color:#dc2626">0</td><td>0</td></tr><tr><td>Preflight (การเชื่อมต่อ / VPN)</td><td>1</td><td style="color:#16a34a">1</td><td style="color:#dc2626">0</td><td>0</td></tr><tr><td>Storefront (UI)</td><td>11</td><td style="color:#16a34a">11</td><td style="color:#dc2626">0</td><td>0</td></tr><tr><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>30</td><td style="color:#16a34a">30</td><td style="color:#dc2626">0</td><td>0</td></tr></table>
+<div class="filters">แสดง: <label><input type="checkbox" checked onchange="document.querySelectorAll('tr.PASS').forEach(e=>e.style.display=this.checked?'':'none')"> PASS</label><label><input type="checkbox" checked onchange="document.querySelectorAll('tr.FAIL').forEach(e=>e.style.display=this.checked?'':'none')"> FAIL</label><label><input type="checkbox" checked onchange="document.querySelectorAll('tr.SKIP').forEach(e=>e.style.display=this.checked?'':'none')"> SKIP</label><label><input type="checkbox" checked onchange="document.querySelectorAll('tr.FLAKY').forEach(e=>e.style.display=this.checked?'':'none')"> FLAKY</label></div>
+<table><thead><tr><th>#</th><th>Test ID</th><th>ระบบ</th><th>เคส</th><th>ผล</th><th>s</th><th>เหตุผล / หมายเหตุ</th></tr></thead><tbody>
+<tr class="PASS">
+<td>1</td><td><b>WR-FS-00</b></td><td>E2E Flash sale (พัก/สร้าง/ลบ/คืนค่า)</td><td>มี flash sale เปิดอยู่: ระบบปฏิเสธการสร้างทับช่วงเวลา แล้วพัก flash sale เดิมชั่วคราว</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.1</td>
+<td><div class="n">📝 พัก "ทดสอบ Flash Sale01" (16 รายการ, ถึง 2026-12-31T05:10:00.000Z) ชั่วคราว — ค่าเดิมบันทึกไว้คืนใน WR-FS-07</div></td></tr>
+<tr class="PASS">
+<td>2</td><td><b>WR-FS-01</b></td><td>E2E Flash sale (พัก/สร้าง/ลบ/คืนค่า)</td><td>Admin สร้าง flash sale (ลดค่ากำเหน็จ 1 บาท, 1 ชิ้น) สำเร็จ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.8</td>
+<td><div class="n">📝 สร้าง 01MA1G2R7BVZRF7P84Q5K91RWM บน "แม่ทองสุก สร้อยข้อมือลูกปัด ครึ่งบาท" (BRACELET-BEADS-HALF-BAHT) ราคาปกติ 38625</div></td></tr>
+<tr class="PASS">
+<td>3</td><td><b>WR-FS-02</b></td><td>E2E Flash sale (พัก/สร้าง/ลบ/คืนค่า)</td><td>Admin เห็น flash sale พร้อมสินค้า ส่วนลด จำนวนที่ขาย และ price list</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>4</td><td><b>WR-FS-03</b></td><td>E2E Flash sale (พัก/สร้าง/ลบ/คืนค่า)</td><td>Medusa Store: flash sale เปิดอยู่ และราคาสินค้าลด 1 บาท</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.6</td>
+<td></td></tr>
+<tr class="PASS">
+<td>5</td><td><b>WR-FS-04</b></td><td>E2E Flash sale (พัก/สร้าง/ลบ/คืนค่า)</td><td>Storefront: สินค้าแสดงเป็น flash sale ใน /api/products และหน้า /th/flash-sale</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.1</td>
+<td><div class="n">📝 storefront แสดงผลหลังสร้าง ~1 วินาที</div></td></tr>
+<tr class="PASS">
+<td>6</td><td><b>WR-FS-05</b></td><td>E2E Flash sale (พัก/สร้าง/ลบ/คืนค่า)</td><td>Storefront: หน้า PDP ของสินค้าเปิดได้ระหว่าง flash sale</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>7</td><td><b>WR-FS-06</b></td><td>E2E Flash sale (พัก/สร้าง/ลบ/คืนค่า)</td><td>ลบ flash sale แล้ว ราคากลับเป็นปกติ และหายจาก Store / Storefront</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.7</td>
+<td></td></tr>
+<tr class="PASS">
+<td>8</td><td><b>WR-FS-07</b></td><td>E2E Flash sale (พัก/สร้าง/ลบ/คืนค่า)</td><td>คืนค่า flash sale เดิม: ลูกค้าเห็นอีกครั้งและได้ราคาลดเหมือนเดิม</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.7</td>
+<td><div class="n">📝 คืนค่า "ทดสอบ Flash Sale01" เรียบร้อย</div></td></tr>
+<tr class="PASS">
+<td>9</td><td><b>-</b></td><td>Integration CMS/Medusa → Storefront</td><td>INT-30-_th Storefront หน้า /th เปิดได้ (HTTP 200)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>10</td><td><b>-</b></td><td>Integration CMS/Medusa → Storefront</td><td>INT-30-_en Storefront หน้า /en เปิดได้ (HTTP 200)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.5</td>
+<td></td></tr>
+<tr class="PASS">
+<td>11</td><td><b>-</b></td><td>Integration CMS/Medusa → Storefront</td><td>INT-30-_th_products Storefront หน้า /th/products เปิดได้ (HTTP 200)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>12</td><td><b>-</b></td><td>Integration CMS/Medusa → Storefront</td><td>INT-30-_th_flash-sale Storefront หน้า /th/flash-sale เปิดได้ (HTTP 200)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>13</td><td><b>-</b></td><td>Integration CMS/Medusa → Storefront</td><td>INT-30-_th_coupons Storefront หน้า /th/coupons เปิดได้ (HTTP 200)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>14</td><td><b>-</b></td><td>Integration CMS/Medusa → Storefront</td><td>INT-30-_th_news Storefront หน้า /th/news เปิดได้ (HTTP 200)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>15</td><td><b>-</b></td><td>Integration CMS/Medusa → Storefront</td><td>INT-30-_th_faq Storefront หน้า /th/faq เปิดได้ (HTTP 200)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>16</td><td><b>-</b></td><td>Integration CMS/Medusa → Storefront</td><td>INT-30-_th_contact Storefront หน้า /th/contact เปิดได้ (HTTP 200)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>17</td><td><b>-</b></td><td>Integration CMS/Medusa → Storefront</td><td>INT-30-_th_policies Storefront หน้า /th/policies เปิดได้ (HTTP 200)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>18</td><td><b>-</b></td><td>Integration CMS/Medusa → Storefront</td><td>INT-30-_th_about Storefront หน้า /th/about เปิดได้ (HTTP 200)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>19</td><td><b>INT-01</b></td><td>Integration CMS/Medusa → Storefront</td><td>สินค้าที่เลือกไว้ในชั้นหน้าแรก (Home Shelves) มีอยู่จริงใน Medusa</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.0</td>
+<td></td></tr>
+<tr class="PASS">
+<td>20</td><td><b>INT-02</b></td><td>Integration CMS/Medusa → Storefront</td><td>หมวด/คอลเลกชันที่ชั้นหน้าแรกอ้างถึง มีอยู่ใน Medusa</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.6</td>
+<td></td></tr>
+<tr class="PASS">
+<td>21</td><td><b>INT-03</b></td><td>Integration CMS/Medusa → Storefront</td><td>Flash sale ที่ชั้นหน้าแรกเลือกไว้ ยังเปิดอยู่ใน Medusa</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>22</td><td><b>INT-04</b></td><td>Integration CMS/Medusa → Storefront</td><td>แคมเปญที่ชั้นโปรโมชันเลือกไว้ มีอยู่ใน Medusa</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td><div class="n">📝 ฟีเจอร์ promotion ปิดอยู่ (/th/promotion = 404) หน้าแรกซ่อนชั้นโปรโมชัน ลูกค้าไม่เห็น จึงไม่ตรวจ</div></td></tr>
+<tr class="PASS">
+<td>23</td><td><b>INT-05</b></td><td>Integration CMS/Medusa → Storefront</td><td>ลิงก์ใน Banner / Popup / Shelf "ดูทั้งหมด" ชี้ไปหน้าที่เปิดได้บน Storefront</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.0</td>
+<td><div class="n">📝 ข้ามลิงก์ของชั้น "shelf-promotions" เพราะฟีเจอร์ promotion ปิดอยู่</div><div class="n">📝 ตรวจลิงก์ภายใน 5 ลิงก์</div></td></tr>
+<tr class="PASS">
+<td>24</td><td><b>INT-10</b></td><td>Integration CMS/Medusa → Storefront</td><td>หน้าแรก: แสดงเบอร์โทร/อีเมลจาก Contact Info และรูป Banner จาก Payload</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td></td></tr>
+<tr class="PASS">
+<td>25</td><td><b>INT-11</b></td><td>Integration CMS/Medusa → Storefront</td><td>หน้า SEO: title ของหน้าแรกตรงกับ Page SEO ใน Payload</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>26</td><td><b>INT-12</b></td><td>Integration CMS/Medusa → Storefront</td><td>หน้า FAQ แสดงคำถามครบตาม Payload</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>27</td><td><b>INT-13</b></td><td>Integration CMS/Medusa → Storefront</td><td>หน้าข่าว แสดงบทความที่ active ใน Payload และเปิดหน้ารายละเอียดได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>28</td><td><b>INT-14</b></td><td>Integration CMS/Medusa → Storefront</td><td>หน้านโยบาย แสดงชื่อนโยบายครบตาม Payload</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.5</td>
+<td></td></tr>
+<tr class="PASS">
+<td>29</td><td><b>INT-15</b></td><td>Integration CMS/Medusa → Storefront</td><td>หน้าติดต่อเรา แสดงข้อมูลติดต่อและ social จาก Payload</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>30</td><td><b>INT-20</b></td><td>Integration CMS/Medusa → Storefront</td><td>/api/products ของ storefront มีจำนวนสินค้าเท่ากับ Medusa</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td></td></tr>
+<tr class="PASS">
+<td>31</td><td><b>INT-21</b></td><td>Integration CMS/Medusa → Storefront</td><td>ราคาบน storefront ตรงกับ Medusa (คลาดได้ไม่เกินค่า tolerance)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.1</td>
+<td><div class="n">📝 เทียบ 48 สินค้า (tolerance 1.5%)</div></td></tr>
+<tr class="PASS">
+<td>32</td><td><b>INT-22</b></td><td>Integration CMS/Medusa → Storefront</td><td>หน้า PDP เปิดได้และแสดงชื่อสินค้า (สุ่ม 8 รายการ)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.6</td>
+<td></td></tr>
+<tr class="PASS">
+<td>33</td><td><b>INT-23</b></td><td>Integration CMS/Medusa → Storefront</td><td>สินค้าที่ไม่มีอยู่ต้องได้ 404</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td></td></tr>
+<tr class="PASS">
+<td>34</td><td><b>INT-24</b></td><td>Integration CMS/Medusa → Storefront</td><td>หน้า Flash sale แสดงสินค้าของ flash sale ที่เปิดอยู่</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.6</td>
+<td><div class="n">📝 สินค้าลดราคา 3 รายการ</div></td></tr>
+<tr class="PASS">
+<td>35</td><td><b>-</b></td><td>Medusa (API)</td><td>ST-API-13-bracelet กรองหมวด "bracelet" ได้เฉพาะสินค้าในหมวดนั้น</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td><div class="n">📝 5 รายการ</div></td></tr>
+<tr class="PASS">
+<td>36</td><td><b>-</b></td><td>Medusa (API)</td><td>ST-API-13-ring กรองหมวด "ring" ได้เฉพาะสินค้าในหมวดนั้น</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td><div class="n">📝 9 รายการ</div></td></tr>
+<tr class="PASS">
+<td>37</td><td><b>-</b></td><td>Medusa (API)</td><td>ST-API-13-necklace กรองหมวด "necklace" ได้เฉพาะสินค้าในหมวดนั้น</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td><div class="n">📝 9 รายการ</div></td></tr>
+<tr class="PASS">
+<td>38</td><td><b>MD-API-01</b></td><td>Medusa (API)</td><td>Login admin (emailpass) สำเร็จ ได้ token</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td></td></tr>
+<tr class="PASS">
+<td>39</td><td><b>MD-API-02</b></td><td>Medusa (API)</td><td>Login ด้วยอีเมลที่ไม่มีในระบบต้องถูกปฏิเสธ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>40</td><td><b>MD-API-03</b></td><td>Medusa (API)</td><td>/admin/users/me คืนข้อมูล admin ที่ login</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>41</td><td><b>MD-API-04</b></td><td>Medusa (API)</td><td>เรียก Admin API โดยไม่ login ต้องได้ 401</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>42</td><td><b>MD-API-05</b></td><td>Medusa (API)</td><td>Token ปลอมต้องได้ 401</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.0</td>
+<td></td></tr>
+<tr class="PASS">
+<td>43</td><td><b>MD-API-06</b></td><td>Medusa (API)</td><td>Health check และหน้า Admin (/app) เปิดได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>44</td><td><b>MD-API-10</b></td><td>Medusa (API)</td><td>Store มี default sales channel และ region Thailand (THB)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td><div class="n">📝 store ยังไม่ได้ตั้ง default_region_id</div></td></tr>
+<tr class="PASS">
+<td>45</td><td><b>MD-API-11</b></td><td>Medusa (API)</td><td>Sales channel ใช้งานได้ และ publishable key ยังไม่ถูก revoke</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>46</td><td><b>MD-API-12</b></td><td>Medusa (API)</td><td>หมวดสินค้าครบ active และไม่เป็น internal</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td><div class="n">📝 หมวดทั้งหมด: ornament, bar, card, ring, bracelet, necklace, earring, pendant, mongkol</div></td></tr>
+<tr class="PASS">
+<td>47</td><td><b>MD-API-13</b></td><td>Medusa (API)</td><td>สาขารับสินค้าที่เปิดให้ลูกค้าเลือก มีที่อยู่ เบอร์โทร เวลาเปิด-ปิด และผูก shipping option</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.4</td>
+<td><div class="n">📝 stock location ที่ไม่ใช่สาขารับสินค้า (ลูกค้าไม่เห็น ไม่ตรวจ): MTS Bangkok Warehouse</div><div class="n">📝 สาขาเปิดรับ 15/15</div></td></tr>
+<tr class="PASS">
+<td>48</td><td><b>MD-API-20</b></td><td>Medusa (API)</td><td>สินค้าที่ publish: มี handle ไม่ซ้ำ, มี variant+SKU, มีรูป, อยู่ในหมวด และ sales channel</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td><div class="n">📝 สินค้า published 60 รายการ (count รวม 60)</div></td></tr>
+<tr class="PASS">
+<td>49</td><td><b>MD-API-21</b></td><td>Medusa (API)</td><td>สต็อกของสินค้าที่ขายอยู่: ไม่มีจำนวนจองเกินจำนวนที่มี (reserved &gt; stocked)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.5</td>
+<td><div class="n">📝 inventory ที่ไม่ผูกกับสินค้าใด (ลูกค้าไม่เห็น ควรลบก่อนใช้งานจริง): NECKLACE-PLAIN-1BAHT-STALE</div><div class="n">📝 ตรวจ 167 SKU ที่ขายอยู่ · หมด 23 SKU</div></td></tr>
+<tr class="PASS">
+<td>50</td><td><b>MD-API-30</b></td><td>Medusa (API)</td><td>รายการออเดอร์โหลดได้ และเลขออเดอร์ถูกรูปแบบ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td><div class="n">📝 ออเดอร์ทั้งหมด 1</div></td></tr>
+<tr class="PASS">
+<td>51</td><td><b>MD-API-31</b></td><td>Medusa (API)</td><td>รายละเอียดออเดอร์ล่าสุด: มีสินค้า ยอดรวมตรงกับผลรวมรายการ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.7</td>
+<td><div class="n">📝 ตรวจออเดอร์ MTS-2612160001 สถานะ pending ยอด 0</div></td></tr>
+<tr class="PASS">
+<td>52</td><td><b>MD-API-32</b></td><td>Medusa (API)</td><td>รายชื่อลูกค้าโหลดได้ และอีเมลไม่ซ้ำ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td><div class="n">📝 ลูกค้าทั้งหมด 2</div></td></tr>
+<tr class="PASS">
+<td>53</td><td><b>MD-API-40</b></td><td>Medusa (API)</td><td>โปรโมชั่น/คูปอง active: มี code และใช้ไม่เกิน limit</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td><div class="n">📝 พบโปรโมชั่นที่ดูเป็นข้อมูลทดสอบ active อยู่ 2 รายการ: QA4878X1474WH, PRODTEST-ZERO</div><div class="n">📝 promotion ทั้งหมด 12 · active 12</div></td></tr>
+<tr class="PASS">
+<td>54</td><td><b>MD-API-41</b></td><td>Medusa (API)</td><td>Flash sale active: ช่วงเวลาถูกต้อง มีสินค้า และผูก price list ที่ active</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td><div class="n">📝 flash sale ทั้งหมด 1 · active 1</div><div class="n">📝 flash sale "ทดสอบ Flash Sale01" ดูเป็นข้อมูลทดสอบ แต่เปิดอยู่บน production</div></td></tr>
+<tr class="PASS">
+<td>55</td><td><b>ST-API-01</b></td><td>Medusa (API)</td><td>เรียก Store API โดยไม่มี publishable key ต้องถูกปฏิเสธ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>56</td><td><b>ST-API-02</b></td><td>Medusa (API)</td><td>Region Thailand / THB เรียกได้จาก Store API</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>57</td><td><b>ST-API-03</b></td><td>Medusa (API)</td><td>หมวดสินค้าใน Store ตรงกับที่ต้องมี</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>58</td><td><b>ST-API-10</b></td><td>Medusa (API)</td><td>Catalog: สินค้าทุกชิ้นมี handle ไม่ซ้ำ ชื่อ รูป variant และราคา &gt; 0</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.2</td>
+<td><div class="n">📝 catalog 60 รายการ · มีของ 51 · หมด 9</div></td></tr>
+<tr class="PASS">
+<td>59</td><td><b>ST-API-11</b></td><td>Medusa (API)</td><td>สินค้า publish ใน Admin ตรงกับที่ลูกค้าเห็นใน Store</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>60</td><td><b>ST-API-12</b></td><td>Medusa (API)</td><td>Product listing: จำนวนทั้งหมดตรงกับ catalog และแบ่งหน้าไม่ซ้ำ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.5</td>
+<td></td></tr>
+<tr class="PASS">
+<td>61</td><td><b>ST-API-14</b></td><td>Medusa (API)</td><td>เรียงราคา ต่ำ→สูง และ สูง→ต่ำ ถูกต้อง (สินค้าหมดอยู่ท้ายสุด)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.7</td>
+<td></td></tr>
+<tr class="PASS">
+<td>62</td><td><b>ST-API-15</b></td><td>Medusa (API)</td><td>กรองช่วงราคา: สินค้าทุกชิ้นอยู่ในช่วงที่เลือก</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td><div class="n">📝 ช่วง 27700–138500 ได้ 17 รายการ</div></td></tr>
+<tr class="PASS">
+<td>63</td><td><b>ST-API-16</b></td><td>Medusa (API)</td><td>ค้นหา: คำที่มีได้ผลลัพธ์ คำที่ไม่มีได้ 0</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td><div class="n">📝 "สร้อย" เจอ 15 รายการ</div></td></tr>
+<tr class="PASS">
+<td>64</td><td><b>ST-API-17</b></td><td>Medusa (API)</td><td>ราคาทอง: มี 96.5% และ 99.99% ราคาขาย ≥ รับซื้อ และไม่ stale</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td><div class="n">📝 965: ขาย 59500 / ซื้อ 59300 · 9999: ขาย 4042.14 / ซื้อ 4032.14</div></td></tr>
+<tr class="PASS">
+<td>65</td><td><b>ST-API-18</b></td><td>Medusa (API)</td><td>ราคาสินค้าทองรูปพรรณสัมพันธ์กับราคาทอง (ราคา ≥ มูลค่าทองตามน้ำหนัก)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.6</td>
+<td><div class="n">📝 ตรวจ 57 สินค้า 96.5% ที่ราคาทอง 3903 บาท/กรัม</div></td></tr>
+<tr class="PASS">
+<td>66</td><td><b>ST-API-20</b></td><td>Medusa (API)</td><td>Flash sale ที่ลูกค้าเห็นตรงกับที่ active ใน admin และเปิดดูได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td><div class="n">📝 ลูกค้าเห็น 1 · admin live 1</div></td></tr>
+<tr class="PASS">
+<td>67</td><td><b>ST-API-21</b></td><td>Medusa (API)</td><td>สาขารับสินค้า: มีสาขา ที่อยู่ วันรับเร็วสุดไม่ใช่อดีต และผูก shipping option จริง</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td><div class="n">📝 15 สาขา · วันรับเร็วสุด 2026-12-20</div></td></tr>
+<tr class="PASS">
+<td>68</td><td><b>ST-API-22</b></td><td>Medusa (API)</td><td>คูปองที่แสดงให้ลูกค้า: มี code ชื่อ TH ไม่ซ้ำ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td><div class="n">📝 คูปองที่ดูเป็นข้อมูลทดสอบแต่ลูกค้าเห็น: STH-QUOTA100</div><div class="n">📝 ลูกค้าเห็นคูปอง 9 รายการ</div></td></tr>
+<tr class="PASS">
+<td>69</td><td><b>ST-API-23</b></td><td>Medusa (API)</td><td>Promotion campaigns ตอบได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td><div class="n">📝 campaign 0 รายการ</div></td></tr>
+<tr class="PASS">
+<td>70</td><td><b>MD-UI-01</b></td><td>Medusa (Admin UI)</td><td>หน้า Login แสดงช่อง email / password</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>71</td><td><b>MD-UI-02</b></td><td>Medusa (Admin UI)</td><td>Login ผิดรหัสต้องแสดงข้อผิดพลาด และยังอยู่หน้า login</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.3</td>
+<td></td></tr>
+<tr class="PASS">
+<td>72</td><td><b>MD-UI-03</b></td><td>Medusa (Admin UI)</td><td>Login ด้วยบัญชี admin สำเร็จ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>3.4</td>
+<td></td></tr>
+<tr class="PASS">
+<td>73</td><td><b>MD-UI-10</b></td><td>Medusa (Admin UI)</td><td>เปิดเมนู /app/orders และโหลดข้อมูลได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.0</td>
+<td></td></tr>
+<tr class="PASS">
+<td>74</td><td><b>MD-UI-11</b></td><td>Medusa (Admin UI)</td><td>เปิดเมนู /app/products และโหลดข้อมูลได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.0</td>
+<td></td></tr>
+<tr class="PASS">
+<td>75</td><td><b>MD-UI-12</b></td><td>Medusa (Admin UI)</td><td>เปิดเมนู /app/inventory และโหลดข้อมูลได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.0</td>
+<td></td></tr>
+<tr class="PASS">
+<td>76</td><td><b>MD-UI-13</b></td><td>Medusa (Admin UI)</td><td>เปิดเมนู /app/customers และโหลดข้อมูลได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.0</td>
+<td></td></tr>
+<tr class="PASS">
+<td>77</td><td><b>MD-UI-14</b></td><td>Medusa (Admin UI)</td><td>เปิดเมนู /app/promotions และโหลดข้อมูลได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.9</td>
+<td></td></tr>
+<tr class="PASS">
+<td>78</td><td><b>MD-UI-15</b></td><td>Medusa (Admin UI)</td><td>เปิดเมนู /app/price-lists และโหลดข้อมูลได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>79</td><td><b>MD-UI-16</b></td><td>Medusa (Admin UI)</td><td>เปิดเมนู /app/categories และโหลดข้อมูลได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.9</td>
+<td></td></tr>
+<tr class="PASS">
+<td>80</td><td><b>MD-UI-17</b></td><td>Medusa (Admin UI)</td><td>เปิดเมนู /app/settings/regions และโหลดข้อมูลได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.8</td>
+<td></td></tr>
+<tr class="PASS">
+<td>81</td><td><b>MD-UI-18</b></td><td>Medusa (Admin UI)</td><td>เปิดเมนู /app/settings/locations และโหลดข้อมูลได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.9</td>
+<td></td></tr>
+<tr class="PASS">
+<td>82</td><td><b>MD-UI-19</b></td><td>Medusa (Admin UI)</td><td>เปิดเมนู /app/settings/sales-channels และโหลดข้อมูลได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.0</td>
+<td></td></tr>
+<tr class="PASS">
+<td>83</td><td><b>MD-UI-20</b></td><td>Medusa (Admin UI)</td><td>เปิดเมนู /app/settings/publishable-api-keys และโหลดข้อมูลได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.8</td>
+<td></td></tr>
+<tr class="PASS">
+<td>84</td><td><b>MD-UI-30</b></td><td>Medusa (Admin UI)</td><td>เปิดรายละเอียดออเดอร์ล่าสุดได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.0</td>
+<td></td></tr>
+<tr class="PASS">
+<td>85</td><td><b>MD-UI-31</b></td><td>Medusa (Admin UI)</td><td>เปิดรายละเอียดสินค้าแรกได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.7</td>
+<td></td></tr>
+<tr class="PASS">
+<td>86</td><td><b>-</b></td><td>Payload CMS (API)</td><td>PL-API-10-home-shelves Global "home-shelves" อ่านได้แบบ public และสถานะ published</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>87</td><td><b>-</b></td><td>Payload CMS (API)</td><td>PL-API-10-banner Global "banner" อ่านได้แบบ public และสถานะ published</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>88</td><td><b>-</b></td><td>Payload CMS (API)</td><td>PL-API-10-welcome-popup Global "welcome-popup" อ่านได้แบบ public และสถานะ published</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>89</td><td><b>-</b></td><td>Payload CMS (API)</td><td>PL-API-10-awards Global "awards" อ่านได้แบบ public และสถานะ published</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>90</td><td><b>-</b></td><td>Payload CMS (API)</td><td>PL-API-10-site-nav Global "site-nav" อ่านได้แบบ public และสถานะ published</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>91</td><td><b>-</b></td><td>Payload CMS (API)</td><td>PL-API-10-contact-info Global "contact-info" อ่านได้แบบ public และสถานะ published</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>92</td><td><b>-</b></td><td>Payload CMS (API)</td><td>PL-API-10-faq Global "faq" อ่านได้แบบ public และสถานะ published</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>93</td><td><b>-</b></td><td>Payload CMS (API)</td><td>PL-API-10-coupon-page Global "coupon-page" อ่านได้แบบ public และสถานะ published</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>94</td><td><b>-</b></td><td>Payload CMS (API)</td><td>PL-API-10-page-seo Global "page-seo" อ่านได้แบบ public และสถานะ published</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>95</td><td><b>PL-API-01</b></td><td>Payload CMS (API)</td><td>Login admin ด้วย email/password ถูกต้อง ได้ token และ role</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td><div class="n">📝 role = super_admin</div></td></tr>
+<tr class="PASS">
+<td>96</td><td><b>PL-API-02</b></td><td>Payload CMS (API)</td><td>Login ด้วยอีเมลที่ไม่มีในระบบต้องถูกปฏิเสธ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>97</td><td><b>PL-API-03</b></td><td>Payload CMS (API)</td><td>/api/users/me คืนข้อมูลผู้ใช้ที่ login อยู่</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>98</td><td><b>PL-API-04</b></td><td>Payload CMS (API)</td><td>Token ปลอมต้องไม่ได้ข้อมูลผู้ใช้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>99</td><td><b>PL-API-05</b></td><td>Payload CMS (API)</td><td>ผู้ใช้ที่ไม่ได้ login ต้องอ่านรายชื่อ users ไม่ได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>100</td><td><b>PL-API-06</b></td><td>Payload CMS (API)</td><td>หน้า Admin ของ Payload เปิดได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>101</td><td><b>PL-API-11</b></td><td>Payload CMS (API)</td><td>Banner: มี slide และรูป desktop/mobile เปิดได้ทุกรูป</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.3</td>
+<td><div class="n">📝 slide "promo-three" ไม่มีรูป mobile (จะใช้รูป desktop แทน)</div></td></tr>
+<tr class="PASS">
+<td>102</td><td><b>PL-API-12</b></td><td>Payload CMS (API)</td><td>Home Shelves: โครงสร้างแต่ละชั้นครบ และรูปเปิดได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>4.4</td>
+<td><div class="n">📝 ลำดับชั้น: shelf-mts-x-molly → shelf-flash-sale → shelf-coupons → shelf-promotions → shelf-bar → shelf-ornament → shelf-card → shelf-videos</div></td></tr>
+<tr class="PASS">
+<td>103</td><td><b>PL-API-13</b></td><td>Payload CMS (API)</td><td>Welcome Popup: popup ที่เปิดอยู่มีรูป และช่วงเวลาถูกต้อง</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td><div class="n">📝 popup "welcome home" หมดอายุแล้ว (2026-12-15T08:00:00.000Z) — storefront จะไม่แสดง</div></td></tr>
+<tr class="PASS">
+<td>104</td><td><b>PL-API-14</b></td><td>Payload CMS (API)</td><td>Site Nav: โลโก้ header/footer เปิดได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td></td></tr>
+<tr class="PASS">
+<td>105</td><td><b>PL-API-15</b></td><td>Payload CMS (API)</td><td>Contact Info: เบอร์โทร อีเมล และ social ถูกต้อง</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td><div class="n">📝 โทร 02-770-7778 · อีเมล csmtsjewel@mtsgoldsmith.co.th</div></td></tr>
+<tr class="PASS">
+<td>106</td><td><b>PL-API-16</b></td><td>Payload CMS (API)</td><td>FAQ: ทุกหมวดมีคำถาม และทุกคำถามมีคำตอบ (TH)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td><div class="n">📝 5 หมวด / 14 คำถาม</div></td></tr>
+<tr class="PASS">
+<td>107</td><td><b>PL-API-17</b></td><td>Payload CMS (API)</td><td>Awards: รางวัลที่ active มีชื่อและโลโก้เปิดได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>108</td><td><b>PL-API-18</b></td><td>Payload CMS (API)</td><td>Coupon Page: รูป banner และลิงก์ถูกต้อง</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td><div class="n">📝 ลิงก์ banner คูปอง → https://www.mtsgold.co.th/th</div></td></tr>
+<tr class="PASS">
+<td>109</td><td><b>PL-API-19</b></td><td>Payload CMS (API)</td><td>Page SEO: หน้าแรกมี title และ description</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>110</td><td><b>PL-API-20</b></td><td>Payload CMS (API)</td><td>Policies: นโยบายครบทุกฉบับ publish แล้ว และมีเนื้อหา</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td><div class="n">📝 นโยบายทั้งหมด: shipping v2, returns v2, refund v2, privacy v2, terms v2</div></td></tr>
+<tr class="PASS">
+<td>111</td><td><b>PL-API-21</b></td><td>Payload CMS (API)</td><td>Articles (ข่าว): บทความ active มี slug ชื่อ วันที่ และรูปเปิดได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.7</td>
+<td><div class="n">📝 บทความทั้งหมด 5 · แสดงผล 5</div></td></tr>
+<tr class="PASS">
+<td>112</td><td><b>PL-API-22</b></td><td>Payload CMS (API)</td><td>Socials: ลิงก์และไอคอนถูกต้อง</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.5</td>
+<td><div class="n">📝 Facebook, LINE, Instagram, TikTok</div></td></tr>
+<tr class="PASS">
+<td>113</td><td><b>PL-API-23</b></td><td>Payload CMS (API)</td><td>Media: รูปที่อัปโหลดล่าสุดเปิดได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.7</td>
+<td><div class="n">📝 รูปทั้งหมดในระบบ 217 ไฟล์ (สุ่มตรวจ 20 ไฟล์ล่าสุด)</div></td></tr>
+<tr class="PASS">
+<td>114</td><td><b>PL-API-24</b></td><td>Payload CMS (API)</td><td>ไม่มีเอกสารค้างล็อกการแก้ไข (payload-locked-documents)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>115</td><td><b>PL-UI-01</b></td><td>Payload CMS (Admin UI)</td><td>หน้า Login แสดงช่อง email / password และปุ่ม login</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.9</td>
+<td></td></tr>
+<tr class="PASS">
+<td>116</td><td><b>PL-UI-02</b></td><td>Payload CMS (Admin UI)</td><td>Login ผ่านหน้าเว็บด้วยบัญชี admin สำเร็จ เข้าหน้า Dashboard</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.4</td>
+<td></td></tr>
+<tr class="PASS">
+<td>117</td><td><b>PL-UI-10</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้า Collection "articles" แสดงรายการได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.9</td>
+<td></td></tr>
+<tr class="PASS">
+<td>118</td><td><b>PL-UI-11</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้า Collection "policies" แสดงรายการได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.9</td>
+<td></td></tr>
+<tr class="PASS">
+<td>119</td><td><b>PL-UI-12</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้า Collection "socials" แสดงรายการได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.8</td>
+<td></td></tr>
+<tr class="PASS">
+<td>120</td><td><b>PL-UI-13</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้า Collection "images" แสดงรายการได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.5</td>
+<td></td></tr>
+<tr class="PASS">
+<td>121</td><td><b>PL-UI-14</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้า Collection "videos" แสดงรายการได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.9</td>
+<td></td></tr>
+<tr class="PASS">
+<td>122</td><td><b>PL-UI-16</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้า Collection "users" แสดงรายการได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.8</td>
+<td></td></tr>
+<tr class="PASS">
+<td>123</td><td><b>PL-UI-20</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้าแก้ไข Global "home-shelves" แสดงฟอร์มได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.7</td>
+<td></td></tr>
+<tr class="PASS">
+<td>124</td><td><b>PL-UI-21</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้าแก้ไข Global "banner" แสดงฟอร์มได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.3</td>
+<td></td></tr>
+<tr class="PASS">
+<td>125</td><td><b>PL-UI-22</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้าแก้ไข Global "welcome-popup" แสดงฟอร์มได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>126</td><td><b>PL-UI-23</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้าแก้ไข Global "awards" แสดงฟอร์มได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.4</td>
+<td></td></tr>
+<tr class="PASS">
+<td>127</td><td><b>PL-UI-24</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้าแก้ไข Global "site-nav" แสดงฟอร์มได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.9</td>
+<td></td></tr>
+<tr class="PASS">
+<td>128</td><td><b>PL-UI-25</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้าแก้ไข Global "contact-info" แสดงฟอร์มได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.9</td>
+<td></td></tr>
+<tr class="PASS">
+<td>129</td><td><b>PL-UI-26</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้าแก้ไข Global "faq" แสดงฟอร์มได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.9</td>
+<td></td></tr>
+<tr class="PASS">
+<td>130</td><td><b>PL-UI-27</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้าแก้ไข Global "coupon-page" แสดงฟอร์มได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.0</td>
+<td></td></tr>
+<tr class="PASS">
+<td>131</td><td><b>PL-UI-28</b></td><td>Payload CMS (Admin UI)</td><td>เปิดหน้าแก้ไข Global "page-seo" แสดงฟอร์มได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.7</td>
+<td></td></tr>
+<tr class="PASS">
+<td>132</td><td><b>PL-UI-30</b></td><td>Payload CMS (Admin UI)</td><td>เปิดบทความล่าสุดในหน้าแก้ไขได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.4</td>
+<td></td></tr>
+<tr class="PASS">
+<td>133</td><td><b>PL-UI-31</b></td><td>Payload CMS (Admin UI)</td><td>Logout แล้วกลับไปหน้า Login และเข้า Admin ไม่ได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.4</td>
+<td></td></tr>
+<tr class="PASS">
+<td>134</td><td><b>PRE-01</b></td><td>Preflight (การเชื่อมต่อ / VPN)</td><td>เข้าถึง Payload / Medusa / Storefront บน prod ได้ (เปิด VPN แล้ว)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>4.5</td>
+<td></td></tr>
+<tr class="PASS">
+<td>135</td><td><b>SF-UI-01</b></td><td>Storefront (UI)</td><td>หน้าแรกโหลดครบ: โลโก้ banner ชั้นสินค้า และไม่มี error</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.0</td>
+<td></td></tr>
+<tr class="PASS">
+<td>136</td><td><b>SF-UI-02</b></td><td>Storefront (UI)</td><td>หน้ารายการสินค้า แสดงการ์ดสินค้าและราคา</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.9</td>
+<td></td></tr>
+<tr class="PASS">
+<td>137</td><td><b>SF-UI-03</b></td><td>Storefront (UI)</td><td>กรองหมวด "สร้อยข้อมือ" ผ่าน URL แล้วเห็นเฉพาะสินค้าในหมวด</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.6</td>
+<td></td></tr>
+<tr class="PASS">
+<td>138</td><td><b>SF-UI-04</b></td><td>Storefront (UI)</td><td>หน้า PDP แสดงชื่อ ราคา และปุ่ม เพิ่มลงตะกร้า / ซื้อทันที</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.0</td>
+<td></td></tr>
+<tr class="PASS">
+<td>139</td><td><b>SF-UI-05</b></td><td>Storefront (UI)</td><td>Guest กด เพิ่มลงตะกร้า แล้วสินค้าเข้าตะกร้า (เก็บใน browser ไม่ส่งไป server)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.8</td>
+<td></td></tr>
+<tr class="PASS">
+<td>140</td><td><b>SF-UI-06</b></td><td>Storefront (UI)</td><td>หน้า FAQ กดคำถามแรกแล้วแสดงคำตอบ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.0</td>
+<td></td></tr>
+<tr class="PASS">
+<td>141</td><td><b>SF-UI-07</b></td><td>Storefront (UI)</td><td>สลับภาษา /en แสดงเมนูภาษาอังกฤษ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.8</td>
+<td></td></tr>
+<tr class="PASS">
+<td>142</td><td><b>SF-UI-08</b></td><td>Storefront (UI)</td><td>หน้าที่ไม่มีอยู่แสดงหน้า 404</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.5</td>
+<td></td></tr>
+<tr class="PASS">
+<td>143</td><td><b>SF-UI-20</b></td><td>Storefront (UI)</td><td>Login ลูกค้าแล้ว session ถูกคน และหน้าบัญชีแสดงข้อมูลของลูกค้า</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>144</td><td><b>SF-UI-21</b></td><td>Storefront (UI)</td><td>ลูกค้าเปิดหน้าประวัติคำสั่งซื้อได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>145</td><td><b>SF-UI-22</b></td><td>Storefront (UI)</td><td>หน้าคูปองของฉัน (ปิดใน Phase 1) พาไปหน้าคูปองรวมได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>146</td><td><b>WR-BR-01</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>Admin สร้างสาขาใหม่ (ปิดรับไว้ก่อน) พร้อมที่อยู่ไทย/อังกฤษ เบอร์โทร เวลาเปิด-ปิด</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td><div class="n">📝 สาขา qa-e2e-1797494223277 → sloc_01MA1G2FQ6KBY8HHCVSEG37JFC</div></td></tr>
+<tr class="PASS">
+<td>147</td><td><b>WR-BR-02</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>ข้อมูลสาขาที่บันทึกตรงกับที่กรอกครบทุกช่อง และมี shipping option</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td></td></tr>
+<tr class="PASS">
+<td>148</td><td><b>WR-BR-03</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>สาขาที่ปิดรับ ลูกค้าไม่เห็นในรายการสาขารับสินค้า</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.4</td>
+<td></td></tr>
+<tr class="PASS">
+<td>149</td><td><b>WR-BR-04</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>เปิดรับแล้ว ลูกค้าเห็นสาขา พร้อมชื่อ ที่อยู่ และผูก shipping option ถูกต้อง</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.8</td>
+<td></td></tr>
+<tr class="PASS">
+<td>150</td><td><b>WR-BR-05</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>ปิดรับแล้ว ลูกค้าไม่เห็นสาขาอีก</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>151</td><td><b>WR-BR-06</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>ลบสาขาทดสอบ (shipping option + fulfillment set + stock location) สำเร็จ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.8</td>
+<td></td></tr>
+<tr class="PASS">
+<td>152</td><td><b>WR-CART-01</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>ลูกค้า login (Firebase → Medusa) และดึงข้อมูลตัวเองได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td><div class="n">📝 customer cus_01M9Z2JJZKM8SR553SDX5HFND6</div></td></tr>
+<tr class="PASS">
+<td>153</td><td><b>WR-CART-02</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>สร้างตะกร้าพร้อมสินค้า 1 ชิ้น: ผูกกับลูกค้า และราคาตรงกับ catalog</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.6</td>
+<td><div class="n">📝 "แม่ทองสุก ทองแท่ง น้ำหนัก 0.1 กรัม" GOLD-BAR-0-1G ราคา 828 · cart cart_01MA1G2HABAP24W0PG55AQTXCB</div></td></tr>
+<tr class="PASS">
+<td>154</td><td><b>WR-CART-03</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>แก้จำนวนเป็น 2 ชิ้น ยอดรวมสินค้าเพิ่มเป็น 2 เท่า</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.4</td>
+<td></td></tr>
+<tr class="PASS">
+<td>155</td><td><b>WR-CART-04</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>แก้จำนวนเป็นทศนิยมต้องถูกปฏิเสธ (pentest S-21)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>156</td><td><b>WR-CART-05</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>Admin เห็นตะกร้านี้ในเมนู ตะกร้าสินค้า พร้อมจำนวนถูกต้อง</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>157</td><td><b>WR-CART-06</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>คนที่ไม่ได้ login เปิดตะกร้าของลูกค้าไม่ได้ (pentest D-01)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>158</td><td><b>WR-CART-07</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>ลบสินค้าออกจากตะกร้า ตะกร้าว่าง</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>159</td><td><b>WR-CART-08</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>Discard ตะกร้า แล้วตะกร้าถูกลบจริง (ไม่ค้างใน admin)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td></td></tr>
+<tr class="PASS">
+<td>160</td><td><b>WR-CART-10</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>Storefront: login → เพิ่มสินค้าลงตะกร้า (/api/cart/add) → Medusa มี cart ของลูกค้า</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>2.3</td>
+<td></td></tr>
+<tr class="PASS">
+<td>161</td><td><b>WR-PL-01</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>อัปโหลดรูปเข้า Payload (images) สำเร็จ และไฟล์เปิดได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.5</td>
+<td><div class="n">📝 image id 228 → qa-e2e-news-1797494226703.webp</div></td></tr>
+<tr class="PASS">
+<td>162</td><td><b>WR-PL-02</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>สร้างบทความข่าวและ Publish สำเร็จ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td></td></tr>
+<tr class="PASS">
+<td>163</td><td><b>WR-PL-03</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>ผู้ใช้ทั่วไป (ไม่ login) อ่านบทความที่ publish ผ่าน API ได้</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>164</td><td><b>WR-PL-04</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>Storefront แสดงบทความใหม่ที่หน้า /th/news/&lt;slug&gt; (revalidate ทำงาน)</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td><div class="n">📝 แสดงผลหลัง publish ~0 วินาที</div></td></tr>
+<tr class="PASS">
+<td>165</td><td><b>WR-PL-04-EN</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>Storefront ภาษาอังกฤษ /en/news/&lt;slug&gt; แสดงชื่อภาษาอังกฤษ และ API แยกภาษาถูกต้อง</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.4</td>
+<td></td></tr>
+<tr class="PASS">
+<td>166</td><td><b>WR-PL-05</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>Storefront หน้ารวมข่าว /th/news แสดงบทความใหม่</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>167</td><td><b>WR-PL-06</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>แก้ชื่อบทความใน Payload แล้ว Storefront แสดงชื่อใหม่</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td><div class="n">📝 อัปเดตบนหน้าเว็บ ~0 วินาที</div></td></tr>
+<tr class="PASS">
+<td>168</td><td><b>WR-PL-07</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>ปิด active (ซ่อนบทความ) แล้ว Storefront ไม่แสดงบทความ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>169</td><td><b>WR-PL-08</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>ลบบทความใน Payload แล้ว API และ Storefront ไม่พบบทความ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.4</td>
+<td></td></tr>
+<tr class="PASS">
+<td>170</td><td><b>WR-PL-09</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>ลบรูปทดสอบออกจาก Payload สำเร็จ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>171</td><td><b>WR-PROMO-01</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>สร้างโปรโมชั่น draft ลด 1% สำเร็จ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.9</td>
+<td><div class="n">📝 promotion promo_01MA1G2KX3X0K3E3RGSXV172M3 บนสินค้า bracelet-beads-half-baht</div></td></tr>
+<tr class="PASS">
+<td>172</td><td><b>WR-PROMO-02</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>ค้นหาโปรโมชั่นในรายการ admin เจอ และสถานะเป็น draft</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>173</td><td><b>WR-PROMO-03</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>โปรโมชั่น draft ไม่กระทบลูกค้า: ราคาสินค้าไม่เปลี่ยน และไม่อยู่ในแคมเปญที่แสดง</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>1.1</td>
+<td></td></tr>
+<tr class="PASS">
+<td>174</td><td><b>WR-PROMO-04</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>แก้ไขชื่อและส่วนลดเป็น 2% แล้วบันทึกถูกต้อง</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.2</td>
+<td></td></tr>
+<tr class="PASS">
+<td>175</td><td><b>WR-PROMO-05</b></td><td>E2E Flow (สร้าง/แก้/ลบข้อมูลจริง)</td><td>ลบโปรโมชั่นแล้วเปิดดูไม่ได้ และไม่อยู่ในรายการ</td>
+<td><span class="b" style="background:#16a34a">PASS</span></td><td>0.3</td>
+<td></td></tr>
+</tbody></table></body></html>
